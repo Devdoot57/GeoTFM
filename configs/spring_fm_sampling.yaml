@@ -1,0 +1,24 @@
+data:
+  root: 'datasets/datagen/N-body'
+  name: 'spring_test'
+  suffix: 'test_springs5_initvel1'
+  span: 30
+  return_index: true
+  project: true
+
+wandb:
+  wandb_usr: 'devdootchatterjee-x'
+  no_wandb: true
+  project: 'Geometric Diffusion models'
+
+eval:
+  train_exp_name: 'spring_GeoTFM_uncond'
+  model_ckpt: 'best'
+  eval_exp_name: null
+  output_base_path: 'outputs/'
+  cond_mask: null
+  cond: false
+  seed: 100
+  batch_size: 128
+  solver: null
+  num_steps: null

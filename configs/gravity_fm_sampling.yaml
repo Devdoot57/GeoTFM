@@ -1,0 +1,24 @@
+data:
+  root: 'datasets/datagen/N-body'
+  name: 'gravity_test'
+  suffix: 'test_gravity10_initvel1'
+  span: 30
+  return_index: true
+  project: false
+
+wandb:
+  wandb_usr: 'devdootchatterjee-x'
+  no_wandb: true
+  project: 'Geometric Diffusion models'
+
+eval:
+  train_exp_name: 'gravity_GeoTFM_cond'
+  model_ckpt: 'best'
+  eval_exp_name: null
+  output_base_path: 'outputs/'
+  cond_mask: null
+  cond: true
+  seed: 100
+  batch_size: 64
+  solver: null
+  num_steps: null

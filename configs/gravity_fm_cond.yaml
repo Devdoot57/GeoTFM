@@ -1,0 +1,67 @@
+data:
+  train:
+    root: 'datasets/datagen/N-body'
+    name: 'gravity_train'
+    suffix: 'train_gravity10_initvel1'
+    force_length: 3000
+    span: 30
+
+  val:
+    root: 'datasets/datagen/N-body'
+    name: 'gravity_valid'
+    suffix: 'valid_gravity10_initvel1'
+    span: 30
+    force_length: 256
+
+  test:
+    root: 'datasets/datagen/N-body'
+    name: 'gravity_test'
+    suffix: 'test_gravity10_initvel1'
+    span: 30
+    return_index: true
+
+wandb:
+  wandb_usr: 'devdootchatterjee-x'
+  no_wandb: false
+  project: 'Geometric Diffusion models'
+
+denoise_model:
+  n_layers: 6
+  node_dim: 1
+  edge_dim: 1
+  hidden_dim: 128
+  time_emb_dim: 32
+  act_fn: 'silu'
+  learn_ref_frame: true
+  n_layers_ref: 2
+  num_w: 20  # span - len(cond_mask): 30 - 10 = 20
+  chronological_scatter: true
+
+flow_matching:
+  mode: 'cond'
+  solver: 'midpoint'          # 'euler', 'midpoint', or 'rk4'
+  num_steps: 20               # 20 midpoint steps = 40 NFEs
+  time_sampling: 'uniform'    # 'uniform' or 'logit_normal'
+  logit_normal_std: 1.0
+  uniform_mix: 0.1
+  time_scale: 1000.0
+  kabsch_ot: false
+  sigma_0: 1.0
+  ref_loss_weight: 1.0
+
+train:
+  exp_name: 'gravity_GeoTFM_cond'
+  output_base_path: 'outputs/'
+  seed: 1
+  cond_mask: [[0, 10]]
+  num_epochs: 4000
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 0.0001
+  save_model: true
+  save_every_epoch: 400
+  eval_every_epoch: 200
+  log_every_step: 20
+  final_test: true
+  final_test_ckpt: 'best'
+  K: 5

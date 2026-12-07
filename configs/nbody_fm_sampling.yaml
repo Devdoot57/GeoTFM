@@ -1,0 +1,24 @@
+data:
+  root: 'datasets/datagen/N-body'
+  name: 'nbody_test'
+  suffix: 'test_charged5_initvel1'
+  span: 30
+  return_index: true
+  project: false  # false for cond, true for uncond
+
+wandb:
+  wandb_usr: 'devdootchatterjee-x'
+  no_wandb: true
+  project: 'Geometric Diffusion models'
+
+eval:
+  train_exp_name: 'nbody_GeoTFM_cond'  # or 'nbody_GeoTFM_uncond'
+  model_ckpt: 'best'
+  eval_exp_name: null  # Default: {train_exp_name}_eval_{solver}_{num_steps}
+  output_base_path: 'outputs/'
+  cond_mask: null      # Default: inherits from training YAML (e.g. [[0, 10]])
+  cond: true           # true for cond, false for uncond
+  seed: 100
+  batch_size: 128
+  solver: null         # null = inherit from training YAML, or override: 'euler' / 'midpoint' / 'rk4'
+  num_steps: null      # null = inherit from training YAML, or override: e.g. 10, 25, 50

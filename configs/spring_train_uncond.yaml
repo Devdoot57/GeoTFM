@@ -1,0 +1,63 @@
+data:
+  train:
+    root: 'datasets/datagen/N-body'
+    name: 'spring_train'
+    suffix: 'train_springs5_initvel1'
+    force_length: 3000
+    span: 30
+    project: true
+
+  val:
+    root: 'datasets/datagen/N-body'
+    name: 'spring_valid'
+    suffix: 'valid_springs5_initvel1'
+    span: 30
+    force_length: 256
+    project: true
+
+  test:
+    root: 'datasets/datagen/N-body'
+    name: 'spring_test'
+    suffix: 'test_springs5_initvel1'
+    span: 30
+    return_index: true
+    project: true
+
+wandb:
+  wandb_usr: 'devdootchatterjee-x'
+  no_wandb: false
+  project: 'Geometric Diffusion models'
+
+denoise_model:
+  n_layers: 6
+  node_dim: 1
+  edge_dim: 1
+  hidden_dim: 128
+  time_emb_dim: 32
+  act_fn: 'silu'
+  learn_ref_frame: false
+  n_layers_ref: 2
+  num_w: 20  # span - len(cond_mask): 30 - 10 = 20
+
+diffusion:
+  beta_schedule_name: 'linear'
+  num_timesteps: 1000
+  mode: 'uncond'
+
+train:
+  exp_name: 'spring_GeoTDM_uncond'
+  output_base_path: 'outputs/'
+  seed: 1
+  tot_len: 20  # Use tot_len for uncond, and cond_mask for cond
+  num_epochs: 4000
+  batch_size: 128
+  eval_batch_size: 512
+  lr: 0.0001
+  save_model: true
+  save_every_epoch: 400
+  eval_every_epoch: 200
+  log_every_step: 20
+  final_test: true
+  final_test_ckpt: 'best'  # Should be in ['last', 'best', epoch]
+  K: 5
+
